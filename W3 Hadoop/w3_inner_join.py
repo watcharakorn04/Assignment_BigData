@@ -6,7 +6,7 @@ class MRInnerJoin(MRJob):
         if line.startswith('Table'):
             return
         data = line.split(',')
-        key = data[1].strip()  # ใช้ status_id (คอลัมน์ที่ 2) เป็น Key
+        key = data[1].strip()  
         filename = os.environ.get('map_input_file', '')
         yield key, (filename, line.strip())
 
